@@ -24,8 +24,8 @@ img,video,svg{display:block;max-width:100%}
 
 .top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
-.brand{display:flex;align-items:center;gap:11px;margin-right:auto;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none}
-.brand img{width:38px;height:38px}
+.brand{display:flex;margin-right:auto}
+.brand img{width:auto;height:32px}
 .top nav{display:flex;gap:26px}
 .top nav a{text-decoration:none;font-weight:500;padding-block:12px}
 .top nav a:hover{color:var(--red)}
@@ -94,7 +94,6 @@ input.t,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px 
 
 footer{background:var(--ink);color:#dfe3e6}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;padding-block:32px}
-footer .brand{color:#fff}
 
 @media(max-width:1000px){
   .top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px max(16px,3vw) 16px}
