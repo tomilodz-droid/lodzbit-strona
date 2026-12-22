@@ -4,13 +4,14 @@ Statyczna strona firmy ŁódźBit. Nie wymaga budowania: to zwykłe pliki HTML, 
 
 | Plik | Zawartość |
 | --- | --- |
-| `index.html` | Treść strony i ilustracja fabryki (SVG) |
+| `index.html` | Treść strony |
 | `assets/style.css` | Wygląd. Kolory marki są w zmiennych na górze pliku |
-| `assets/app.js` | Menu, zakładki oferty i formularz |
-| `assets/logo.svg`, `assets/logo-ciemne-tlo.svg`, `assets/favicon.svg` | Logo na jasne i ciemne tło, ikona karty |
+| `assets/app.js` | Menu, karty oferty i formularz |
+| `assets/logo-ciemne-tlo.svg`, `assets/favicon.svg` | Logo na ciemne tło i ikona karty |
 | `assets/og.jpg` | Obrazek przy udostępnianiu linku |
+| `assets/img/` | Zdjęcia wygenerowane w Gemini (wizualizacje) |
 | `assets/video/` | Film MiTrix CRM i jego okładka |
-| `assets/fonts/` | Krój Inter Tight (licencja OFL) |
+| `assets/fonts/` | Krój Manrope (licencja OFL) |
 | `archiwum/` | Poprzednie wersje strony. `lodzbit.pl-2026-12` to wersja z serwera z 22.12.2026 |
 
 ## Podgląd na komputerze

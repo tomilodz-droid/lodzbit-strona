@@ -12,32 +12,20 @@ menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', (e) => e.target.matches('a') && setMenu(false));
 document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
 
-// Oferta: zakładki i punkty na ilustracji pokazują ten sam system
-const tabs = all('[role=tab]');
-const pins = all('.pin');
-function show(key) {
-  tabs.forEach((t) => {
-    const on = t.dataset.key === key;
-    t.setAttribute('aria-selected', on);
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+// Pasek menu ciemnieje po przewinięciu
+const bar = $('#top');
+const shade = () => bar.classList.toggle('on', scrollY > 40);
+addEventListener('scroll', shade, { passive: true });
+shade();
+
+// Oferta: na komputerze rozwija się wybrana karta, na telefonie widać wszystkie
+const cards = all('.sys article');
+cards.forEach((card) => card.querySelector('h3 button').addEventListener('click', () => {
+  cards.forEach((c) => {
+    c.classList.toggle('on', c === card);
+    c.querySelector('h3 button').setAttribute('aria-expanded', c === card);
   });
-  pins.forEach((p) => p.setAttribute('aria-pressed', p.dataset.key === key));
-}
-tabs.forEach((t, i) => {
-  t.addEventListener('click', () => show(t.dataset.key));
-  t.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const next = tabs[(i + step + tabs.length) % tabs.length];
-    show(next.dataset.key);
-    next.focus();
-  });
-});
-pins.forEach((p) => p.addEventListener('click', () => {
-  show(p.dataset.key);
-  $('#oferta').scrollIntoView();
+  card.querySelector('strong').focus({ preventScroll: true });
 }));
 all('[data-add]').forEach((b) => b.addEventListener('click', () => {
   $(`#s-${b.dataset.add}`).checked = true;
