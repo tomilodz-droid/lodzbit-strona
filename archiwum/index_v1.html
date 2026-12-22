@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta name="robots" content="noindex" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ŁódźBit.pl — Inteligentne Systemy AI, Kontrola Dostępu, Monitoring i Parkingi | Łódź</title>
+  <meta name="description" content="ŁódźBit.pl — wdrażanie nowoczesnych technologii AI do firm i instytucji w Łodzi i całej Polsce. Systemy kontroli dostępu i kadrowe (RCP), parkingowe (LPR), alarmowe (SSWiN) oraz monitoring CCTV AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0d1424;
+      --bg-card: rgba(17, 25, 44, 0.78);
+      --bg-card-solid: #11192c;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-indigo: #6366f1;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-glow: 0 0 60px rgba(14, 165, 233, 0.16);
+      --max-w: 1220px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(99, 102, 241, 0.14), transparent 36%),
+        linear-gradient(180deg, #070b14 0%, #090f1d 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent-indigo));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand span.tld {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent-indigo));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.42);
+    }
+
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.08);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.87rem;
+      border-radius: 10px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      padding: 16px 24px 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.97);
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mobile-menu a {
+      color: var(--text-secondary);
+      font-weight: 500;
+      display: block;
+      padding: 4px 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 76px 0 88px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.2vw, 3.55rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p.lead {
+      color: var(--text-secondary);
+      font-size: 1.08rem;
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-lbl {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Live System Preview Dashboard */
+    .console-card {
+      background: linear-gradient(180deg, rgba(17, 25, 44, 0.95), rgba(11, 17, 32, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glow), 0 24px 64px rgba(0, 0, 0, 0.48);
+      overflow: hidden;
+    }
+
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .console-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .console-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .console-title {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .console-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .console-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(7, 11, 20, 0.65);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .console-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .console-tab.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .console-viewport {
+      background: #060a13;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), transparent);
+      animation: scan 3.6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scan {
+      0% { top: 0%; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    .vp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .vp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .vp-stat {
+      background: rgba(17, 25, 44, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .vp-stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .vp-stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 3px;
+      color: var(--text-primary);
+    }
+
+    .event-log {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .event-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.76rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      border-left: 3px solid var(--accent);
+    }
+
+    .event-row.ok { border-left-color: var(--success); }
+    .event-row.warn { border-left-color: var(--warning); }
+
+    .event-time {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .console-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      padding-top: 4px;
+    }
+
+    /* Section Defaults */
+    section.block {
+      padding: 86px 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 44px;
+    }
+
+    .section-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Offer Interactive Tabs */
+    .offer-tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .offer-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .offer-tab-btn:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--text-primary);
+    }
+
+    .offer-tab-btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(99, 102, 241, 0.22));
+      border-color: var(--accent);
+      color: var(--text-primary);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.16);
+    }
+
+    .offer-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .offer-panel.active {
+      display: grid;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .offer-panel h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .offer-panel p.desc {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--success);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .offer-sidebox {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .offer-sidebox h4 {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .kpi-stack {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(17, 25, 44, 0.8);
+      border: 1px solid var(--border);
+    }
+
+    .kpi-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .kpi-item span {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* Process & Sectors */
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .info-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .info-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Configurator */
+    .configurator-wrap {
+      background: linear-gradient(180deg, rgba(17, 25, 44, 0.86), rgba(11, 17, 32, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .cfg-group {
+      margin-bottom: 26px;
+    }
+
+    .cfg-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .cfg-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cfg-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cfg-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .cfg-chip:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .cfg-chip.selected {
+      background: rgba(14, 165, 233, 0.14);
+      border-color: var(--accent);
+    }
+
+    .cfg-chip input {
+      margin-top: 3px;
+      accent-color: var(--accent-strong);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .cfg-chip strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .cfg-chip small {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: block;
+      line-height: 1.35;
+    }
+
+    .cfg-select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .cfg-summary {
+      background: rgba(7, 11, 20, 0.8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .cfg-summary h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 18px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .summary-list li {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(17, 25, 44, 0.75);
+      color: #e2e8f0;
+      border-left: 3px solid var(--accent);
+    }
+
+    .summary-meta {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .owner-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .owner-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent-indigo));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .contact-item strong {
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      font-size: 0.9rem;
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      background: rgba(5, 8, 15, 0.9);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .offer-panel,
+      .configurator-wrap,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 48px 0 64px;
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .console-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .offer-panel,
+      .configurator-wrap,
+      .contact-card {
+        padding: 24px;
+      }
+
+      .cfg-options,
+      .cfg-select-row,
+      .form-grid,
+      .cards-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#start" class="brand" aria-label="ŁódźBit.pl - strona główna">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+            <rect x="9" y="9" width="6" height="6"></rect>
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+          </svg>
+        </span>
+        <span>ŁódźBit<span class="tld">.pl</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#oferta">Oferta</a></li>
+        <li><a href="#proces">Jak wdrażamy</a></li>
+        <li><a href="#konfigurator">Konfigurator</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tel:+48570512003" class="btn btn-secondary btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          570 512 003
+        </a>
+        <a href="#konfigurator" class="btn btn-primary btn-sm">Bezpłatna wycena</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Otwórz menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#oferta" onclick="closeMobileMenu()">Oferta 5 systemów</a></li>
+        <li><a href="#proces" onclick="closeMobileMenu()">Jak wdrażamy</a></li>
+        <li><a href="#konfigurator" onclick="closeMobileMenu()">Konfigurator wdrożenia</a></li>
+        <li><a href="#kontakt" onclick="closeMobileMenu()">Kontakt bezpośredni</a></li>
+      </ul>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="tel:+48570512003" class="btn btn-secondary btn-sm">Zadzwoń: 570 512 003</a>
+        <a href="#konfigurator" class="btn btn-primary btn-sm" onclick="closeMobileMenu()">Skonfiguruj system</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="start">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          Łódź i cała Polska • Wdrożenia B2B i dla instytucji
+        </div>
+        <h1>
+          Nowoczesne systemy <span class="gradient-text">AI i bezpieczeństwa</span> dla Twojej firmy
+        </h1>
+        <p class="lead">
+          Projektujemy, budujemy i integrujemy inteligentną infrastrukturę dla przedsiębiorstw, zakładów produkcyjnych, logistyki oraz instytucji publicznych. Od wdrożeń sztucznej inteligencji, przez kontrolę dostępu i systemy kadrowe, po parkingi, alarmy i monitoring wizyjny.
+        </p>
+        <div class="hero-cta">
+          <a href="#konfigurator" class="btn btn-primary">
+            Skonfiguruj wdrożenie
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#oferta" class="btn btn-secondary">Poznaj 5 filarów oferty</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">5 w 1</div>
+            <div class="metric-lbl">Zintegrowany ekosystem bezpieczeństwa i AI</div>
+          </div>
+          <div>
+            <div class="metric-val">24/7</div>
+            <div class="metric-lbl">Inteligentna analityka i nadzór zdarzeń</div>
+          </div>
+          <div>
+            <div class="metric-val">100%</div>
+            <div class="metric-lbl">Projekt „pod klucz” od audytu po serwis</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live System Console -->
+      <div class="console-card" aria-label="Interaktywny podgląd systemów ŁódźBit.pl">
+        <div class="console-header">
+          <div class="console-dots">
+            <span style="background:#ef4444"></span>
+            <span style="background:#f59e0b"></span>
+            <span style="background:#10b981"></span>
+          </div>
+          <div class="console-title mono">LODZBIT_CORE // LIVE_TELEMETRY</div>
+          <div class="status-pill"><span class="pulse-dot"></span> ONLINE</div>
+        </div>
+
+        <div class="console-body">
+          <div class="console-tabs" role="tablist">
+            <button class="console-tab active" data-console="ai" role="tab">AI Hub</button>
+            <button class="console-tab" data-console="kd" role="tab">KD &amp; RCP</button>
+            <button class="console-tab" data-console="parking" role="tab">Parking LPR</button>
+            <button class="console-tab" data-console="cctv" role="tab">CCTV &amp; Alarm</button>
+          </div>
+
+          <div class="console-viewport">
+            <div class="scan-line"></div>
+            <div class="vp-top mono">
+              <span id="vpModuleName">MODUŁ: AI_AUTOMATION_ENGINE</span>
+              <span id="vpClock">--:--:--</span>
+            </div>
+
+            <div class="vp-grid">
+              <div class="vp-stat">
+                <div class="vp-stat-label" id="vpStat1Label">Zdarzenia AI / 24h</div>
+                <div class="vp-stat-value mono" id="vpStat1Val">1 482</div>
+              </div>
+              <div class="vp-stat">
+                <div class="vp-stat-label" id="vpStat2Label">Skuteczność detekcji</div>
+                <div class="vp-stat-value mono" id="vpStat2Val" style="color:#34d399;">99.4%</div>
+              </div>
+            </div>
+
+            <div class="event-log mono" id="vpLogs">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="console-footer">
+            <span>Kliknij moduł powyżej, aby zobaczyć przykład integracji</span>
+            <span class="mono" style="color:var(--accent);">ŁÓDŹ • HQ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer Section (5 Core Pillars with Interactive Tabs) -->
+  <section class="block" id="oferta">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Kompleksowa oferta technologiczna</div>
+        <h2>Pięć filarów bezpiecznej i nowoczesnej organizacji</h2>
+        <p>Każdy system wdrażamy samodzielnie lub jako jeden spójny ekosystem zarządzany z centralnego panelu — dopasowany do specyfiki Twojego obiektu i procesów.</p>
+      </div>
+
+      <div class="offer-tabs-nav" role="tablist" aria-label="Obszary oferty ŁódźBit.pl">
+        <button class="offer-tab-btn active" data-offer="ai" role="tab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 0 8h-2v2a4 4 0 0 1-8 0v-2H6a4 4 0 0 1 0-8h2V6a4 4 0 0 1 4-4z"/></svg>
+          1. Technologie AI dla firm
+        </button>
+        <button class="offer-tab-btn" data-offer="kd" role="tab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg>
+          2. Kontrola dostępu i kadry
+        </button>
+        <button class="offer-tab-btn" data-offer="parking" role="tab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+          3. Systemy parkingowe
+        </button>
+        <button class="offer-tab-btn" data-offer="alarm" role="tab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          4. Systemy alarmowe
+        </button>
+        <button class="offer-tab-btn" data-offer="cctv" role="tab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          5. Monitoring wizyjny AI
+        </button>
+      </div>
+
+      <!-- Panel 1: AI -->
+      <div class="offer-panel active" id="panel-ai">
+        <div>
+          <h3>Wdrażanie nowoczesnych technologii AI do firm i instytucji</h3>
+          <p class="desc">Przekładamy potencjał sztucznej inteligencji na realne oszczędności czasu, automatyzację powtarzalnych zadań i inteligentną analizę danych operacyjnych — zgodnie z wymogami bezpieczeństwa i RODO.</p>
+          <ul class="feature-list">
+            <li><span class="check-icon">✓</span> Automatyzacja obiegu dokumentów, raportowania i obsługi zapytań w firmach i urzędach</li>
+            <li><span class="check-icon">✓</span> Analityka wideo AI: wykrywanie naruszeń BHP, zliczanie osób i pojazdów, rozpoznawanie obiektów</li>
+            <li><span class="check-icon">✓</span> Dedykowani asystenci AI działający na bazie wiedzy organizacji (lokalnie lub w chmurze prywatnej)</li>
+            <li><span class="check-icon">✓</span> Integracje AI z systemami ERP, CRM, kontrolą dostępu oraz powiadomieniami operacyjnymi</li>
+          </ul>
+          <button class="btn btn-primary" onclick="selectInConfigurator('ai')">Dodaj AI do konfiguratora</button>
+        </div>
+        <div class="offer-sidebox">
+          <h4>Efekt biznesowy</h4>
+          <div class="kpi-stack">
+            <div class="kpi-item">
+              <strong>Szybsza obsługa procesów</strong>
+              <span>Redukcja pracy ręcznej w administracji, logistyce i działach bezpieczeństwa.</span>
+            </div>
+            <div class="kpi-item">
+              <strong>Pełna kontrola nad danymi</strong>
+              <span>Wdrożenia zaprojektowane z myślą o politykach bezpieczeństwa firm i instytucji.</span>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Automatyzacja AI</span>
+            <span class="tag">Computer Vision</span>
+            <span class="tag">Prywatne modele</span>
+            <span class="tag">Integracje API</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: KD & RCP -->
+      <div class="offer-panel" id="panel-kd">
+        <div>
+          <h3>Systemy kontroli dostępu (KD) i systemy kadrowe (RCP)</h3>
+          <p class="desc">Pełna kontrola nad tym, kto i kiedy przebywa w chronionych strefach, połączona z precyzyjną rejestracją czasu pracy i automatycznym eksportem danych do działu kadr i płac.</p>
+          <ul class="feature-list">
+            <li><span class="check-icon">✓</span> Czytniki kart RFID, dostęp mobilny (smartfon/BLE), biometria twarzy i odcisku palca</li>
+            <li><span class="check-icon">✓</span> Rejestracja Czasu Pracy (RCP) z automatycznym rozliczaniem zmian, nadgodzin i spóźnień</li>
+            <li><span class="check-icon">✓</span> Integracja z kołowrotami, śluzami osobowymi oraz przemysłowymi alkomatami bezkontaktowymi</li>
+            <li><span class="check-icon">✓</span> Eksport danych do popularnych programów kadrowo-płacowych i obsługa uprawnień strefowych</li>
+          </ul>
+          <button class="btn btn-primary" onclick="selectInConfigurator('kd')">Dodaj KD i RCP do konfiguratora</button>
+        </div>
+        <div class="offer-sidebox">
+          <h4>Dla kogo?</h4>
+          <div class="kpi-stack">
+            <div class="kpi-item">
+              <strong>Zakłady produkcyjne i magazyny</strong>
+              <span>Błyskawiczna odprawa zmian pracowniczych i kontrola stref wysokiego bezpieczeństwa.</span>
+            </div>
+            <div class="kpi-item">
+              <strong>Biurowce i instytucje publiczne</strong>
+              <span>Zarządzanie gośćmi, uprawnieniami czasowymi i ewidencją obecności w czasie rzeczywistym.</span>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="tag">KD</span>
+            <span class="tag">RCP</span>
+            <span class="tag">Biometria</span>
+            <span class="tag">RFID / NFC</span>
+            <span class="tag">Integracja Kadry</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Parking -->
+      <div class="offer-panel" id="panel-parking">
+        <div>
+          <h3>Inteligentne systemy parkingowe i automatyka wjazdowa</h3>
+          <p class="desc">Bezobsługowe zarządzanie wjazdem i wyjazdem pojazdów dla firm, centrów logistycznych, biurowców oraz wspólnot. Płynny ruch bez kolejek i zbędnej obsługi portierskiej.</p>
+          <ul class="feature-list">
+            <li><span class="check-icon">✓</span> Kamery ANPR / LPR — automatyczne rozpoznawanie tablic rejestracyjnych w dzień i w nocy</li>
+            <li><span class="check-icon">✓</span> Szlabany automatyczne, bramy przemysłowe, kolczatki oraz terminale wjazdowe</li>
+            <li><span class="check-icon">✓</span> Białe i czarne listy pojazdów, awizacja dostaw i tymczasowe przepustki dla gości</li>
+            <li><span class="check-icon">✓</span> Monitoring zajętości miejsc parkingowych, statystyki ruchu i obsługa stref płatnych</li>
+          </ul>
+          <button class="btn btn-primary" onclick="selectInConfigurator('parking')">Dodaj system parkingowy do konfiguratora</button>
+        </div>
+        <div class="offer-sidebox">
+          <h4>Kluczowe korzyści</h4>
+          <div class="kpi-stack">
+            <div class="kpi-item">
+              <strong>Automatyczna identyfikacja w &lt; 1 s</strong>
+              <span>Szlaban otwiera się samoczynnie dla uprawnionych aut służbowych i awizowanych dostaw.</span>
+            </div>
+            <div class="kpi-item">
+              <strong>Wirtualna recepcja 24/7</strong>
+              <span>Zdalna obsługa wjazdu i pełny dziennik zdjęć pojazdów wjeżdżających na teren obiektu.</span>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="tag">ANPR / LPR</span>
+            <span class="tag">Szlabany</span>
+            <span class="tag">Awizacja dostaw</span>
+            <span class="tag">Flota firmowa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Alarm -->
+      <div class="offer-panel" id="panel-alarm">
+        <div>
+          <h3>Systemy alarmowe (SSWiN) i ochrona obwodowa</h3>
+          <p class="desc">Niezawodne systemy sygnalizacji włamania i napadu projektowane pod kątem realnych zagrożeń w obiektach komercyjnych, przemysłowych i instytucjonalnych — bez fałszywych alarmów.</p>
+          <ul class="feature-list">
+            <li><span class="check-icon">✓</span> Projekt i montaż certyfikowanych systemów SSWiN z podziałem na niezależne strefy</li>
+            <li><span class="check-icon">✓</span> Zewnętrzna ochrona obwodowa (bariery podczerwieni, czujki dualne, wideo-weryfikacja AI)</li>
+            <li><span class="check-icon">✓</span> Zdalne uzbrajanie, podgląd statusu i powiadomienia push/SMS w aplikacji mobilnej</li>
+            <li><span class="check-icon">✓</span> Integracja z agencjami ochrony, patrolami interwencyjnymi oraz kontrolą dostępu</li>
+          </ul>
+          <button class="btn btn-primary" onclick="selectInConfigurator('alarm')">Dodaj system alarmowy do konfiguratora</button>
+        </div>
+        <div class="offer-sidebox">
+          <h4>Bezpieczeństwo bez kompromisów</h4>
+          <div class="kpi-stack">
+            <div class="kpi-item">
+              <strong>Wideo-weryfikacja alarmu</strong>
+              <span>Natychmiastowe potwierdzenie przyczyny zdarzenia eliminuje kosztowne fałszywe wyjazdy.</span>
+            </div>
+            <div class="kpi-item">
+              <strong>Zasilanie awaryjne i redundancja</strong>
+              <span>Dwutorowa transmisja sygnałów (Ethernet + GSM/LTE) chroni przed sabotażem łącza.</span>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="tag">SSWiN</span>
+            <span class="tag">Ochrona obwodowa</span>
+            <span class="tag">Dual-Path GSM</span>
+            <span class="tag">Integracja SMA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 5: CCTV -->
+      <div class="offer-panel" id="panel-cctv">
+        <div>
+          <h3>Systemy monitoringu wizyjnego (CCTV) z analityką AI</h3>
+          <p class="desc">Nowoczesny monitoring IP wysokiej rozdzielczości, który nie tylko nagrywa obraz, ale aktywnie analizuje sytuację na terenie firmy — rozpoznając ludzi, pojazdy, przekroczenie linii czy wtargnięcie po godzinach.</p>
+          <ul class="feature-list">
+            <li><span class="check-icon">✓</span> Kamery IP 4K, kamery z aktywnym odstraszaniem (światło/dźwięk) i widzeniem nocnym w kolorze</li>
+            <li><span class="check-icon">✓</span> Analityka AI: ochrona perymetryczna, wyszukiwanie obiektów w nagraniach w kilka sekund</li>
+            <li><span class="check-icon">✓</span> Sieci LAN / światłowodowe, szafy RACK, rejestratory NVR z archiwizacją RAID i podglądem zdalnym</li>
+            <li><span class="check-icon">✓</span> Mobilne wieże monitorujące dla placów budów, składowisk i terenów tymczasowych</li>
+          </ul>
+          <button class="btn btn-primary" onclick="selectInConfigurator('cctv')">Dodaj monitoring do konfiguratora</button>
+        </div>
+        <div class="offer-sidebox">
+          <h4>Nowa generacja dozoru</h4>
+          <div class="kpi-stack">
+            <div class="kpi-item">
+              <strong>Aktywna prewencja zamiast reakcji po fakcie</strong>
+              <span>System wykrywa intruza przed wtargnięciem do budynku i automatycznie alarmuje operatora.</span>
+            </div>
+            <div class="kpi-item">
+              <strong>Skalowalna infrastruktura</strong>
+              <span>Od małego biura po rozległe parki logistyczne i rozproszone oddziały w całej Polsce.</span>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="tag">CCTV IP 4K</span>
+            <span class="tag">Analityka AI</span>
+            <span class="tag">Światłowód</span>
+            <span class="tag">Podgląd 24/7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="block" id="proces" style="background: rgba(13, 20, 36, 0.55); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Sprawdzony model współpracy</div>
+        <h2>Od bezpłatnego audytu po pełne utrzymanie systemu</h2>
+        <p>Działamy przejrzyście i terminowo. Rozumiemy wymagania biznesowe, procedury przetargowe instytucji oraz ciągłość pracy zakładów.</p>
+      </div>
+
+      <div class="cards-4">
+        <div class="info-card">
+          <span class="step-num mono">01 / AUDYT</span>
+          <h3>Wizja lokalna i analiza</h3>
+          <p>Oceniamy obiekt, istniejącą infrastrukturę sieciową i potrzeby operacyjne. Wskazujemy konkretne obszary do automatyzacji.</p>
+        </div>
+        <div class="info-card">
+          <span class="step-num mono">02 / PROJEKT</span>
+          <h3>Koncepcja i kosztorys</h3>
+          <p>Przygotowujemy wariantową ofertę techniczną z doborem sprawdzonych urządzeń, harmonogramem i jasnym budżetem.</p>
+        </div>
+        <div class="info-card">
+          <span class="step-num mono">03 / WDROŻENIE</span>
+          <h3>Montaż i integracja AI</h3>
+          <p>Realizujemy okablowanie, instalację sprzętu, konfigurację reguł AI oraz połączenie systemów w jeden spójny panel.</p>
+        </div>
+        <div class="info-card">
+          <span class="step-num mono">04 / WSPARCIE</span>
+          <h3>Szkolenie i serwis</h3>
+          <p>Przekazujemy dokumentację powykonawczą, szkolimy personel i zapewniamy opiekę techniczną, przeglądy oraz rozwój systemu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Configurator -->
+  <section class="block" id="konfigurator">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Interaktywny konfigurator wdrożenia</div>
+        <h2>Skomponuj swój system w 60 sekund</h2>
+        <p>Zaznacz interesujące Cię obszary — wybrane parametry automatycznie przeniesiemy do formularza kontaktowego, abyśmy mogli przygotować precyzyjną ofertę.</p>
+      </div>
+
+      <div class="configurator-wrap">
+        <div>
+          <div class="cfg-group">
+            <div class="cfg-label">1. Wybierz systemy do wdrożenia:</div>
+            <div class="cfg-options">
+              <label class="cfg-chip selected" data-key="ai">
+                <input type="checkbox" value="Wdrażanie technologii AI i automatyzacja" checked />
+                <div>
+                  <strong>Technologie AI</strong>
+                  <small>Automatyzacja, analityka wideo, asystenci AI</small>
+                </div>
+              </label>
+              <label class="cfg-chip" data-key="kd">
+                <input type="checkbox" value="System kontroli dostępu (KD) i kadrowy (RCP)" />
+                <div>
+                  <strong>Kontrola dostępu i RCP</strong>
+                  <small>Karty RFID, biometria, rejestracja czasu pracy</small>
+                </div>
+              </label>
+              <label class="cfg-chip" data-key="parking">
+                <input type="checkbox" value="System parkingowy (ANPR/LPR, szlabany)" />
+                <div>
+                  <strong>System parkingowy</strong>
+                  <small>Rozpoznawanie tablic, szlabany, awizacje</small>
+                </div>
+              </label>
+              <label class="cfg-chip" data-key="alarm">
+                <input type="checkbox" value="System alarmowy (SSWiN) i ochrona obwodowa" />
+                <div>
+                  <strong>System alarmowy SSWiN</strong>
+                  <small>Strefy alarmowe, ochrona obwodowa, powiadomienia</small>
+                </div>
+              </label>
+              <label class="cfg-chip" data-key="cctv">
+                <input type="checkbox" value="System monitoringu wizyjnego CCTV AI" />
+                <div>
+                  <strong>Monitoring CCTV AI</strong>
+                  <small>Kamery 4K, detekcja obiektów, podgląd 24/7</small>
+                </div>
+              </label>
+              <label class="cfg-chip" data-key="integracja">
+                <input type="checkbox" value="Integracja z istniejącą infrastrukturą IT/LAN" />
+                <div>
+                  <strong>Integracja / Sieć LAN</strong>
+                  <small>Połączenie z obecnymi systemami, okablowanie</small>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-label">2. Charakter obiektu i skala wdrożenia:</div>
+            <div class="cfg-select-row">
+              <div>
+                <select id="cfgFacility" class="field-select" aria-label="Typ obiektu">
+                  <option value="Firma produkcyjna / magazyn">Firma produkcyjna / magazyn</option>
+                  <option value="Biurowiec / siedziba firmy">Biurowiec / siedziba firmy</option>
+                  <option value="Instytucja publiczna / urząd / szkoła">Instytucja publiczna / urząd / szkoła</option>
+                  <option value="Obiekt handlowy / usługowy">Obiekt handlowy / usługowy</option>
+                  <option value="Wspólnota / osiedle / parking">Wspólnota / osiedle / parking</option>
+                </select>
+              </div>
+              <div>
+                <select id="cfgScale" class="field-select" aria-label="Skala obiektu">
+                  <option value="Mały obiekt (do 25 osób / 1 strefa)">Mały obiekt (do 25 osób)</option>
+                  <option value="Średni obiekt (25–150 osób / kilka stref)" selected>Średni obiekt (25–150 osób)</option>
+                  <option value="Duży zakład / kompleks (150+ osób)">Duży zakład / kompleks (150+ osób)</option>
+                  <option value="Wiele lokalizacji / oddziałów">Wiele lokalizacji / oddziałów</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cfg-summary">
+          <div>
+            <h3>Podsumowanie konfiguracji</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">Wybrany zakres wdrożenia:</p>
+            <ul class="summary-list" id="cfgSummaryList">
+              <!-- Populated by JS -->
+            </ul>
+            <div class="summary-meta" id="cfgSummaryMeta">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" class="btn btn-primary" id="transferToFormBtn">
+              Przenieś konfigurację do formularza
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </button>
+            <a href="tel:+48570512003" class="btn btn-secondary">Omów telefonicznie: 570 512 003</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="block" id="kontakt">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Kontakt bezpośredni</div>
+        <h2>Porozmawiajmy o wdrożeniu w Twojej firmie</h2>
+        <p>Bez pośredników i infolinii. Skontaktuj się bezpośrednio z właścicielem ŁódźBit.pl, aby umówić bezpłatną konsultację lub wizję lokalną w Łodzi i okolicach.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="owner-box">
+            <div class="owner-avatar">TM</div>
+            <div>
+              <h3 style="font-size:1.25rem; margin-bottom:2px;">Tomasz Michalski</h3>
+              <p style="color:var(--accent); font-size:0.9rem; font-weight:600;">Właściciel • ŁódźBit.pl</p>
+            </div>
+          </div>
+
+          <div class="contact-list">
+            <a href="tel:+48570512003" class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <small>Telefon bezpośredni</small>
+                <strong>+48 570 512 003</strong>
+              </div>
+            </a>
+
+            <a href="mailto:tomasz.michalski@lodzbit.pl" class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <small>Adres e-mail</small>
+                <strong>tomasz.michalski@lodzbit.pl</strong>
+              </div>
+            </a>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <small>Obszar działania</small>
+                <strong>Łódź, woj. łódzkie i wdrożenia ogólnopolskie</strong>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size:0.86rem; color:var(--text-secondary);">
+            Odpowiadamy na zapytania zazwyczaj w ciągu tego samego dnia roboczego. Możliwa bezpłatna wizja lokalna na terenie Łodzi i okolic.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <h3 style="font-size:1.3rem; margin-bottom:6px;">Wyślij zapytanie ofertowe</h3>
+          <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:20px;">Wypełnij poniższe pola lub skorzystaj z konfiguratora powyżej.</p>
+
+          <form id="contactForm">
+            <div class="form-grid">
+              <div class="form-field" style="margin-bottom:0;">
+                <label for="clientName">Imię i nazwisko *</label>
+                <input type="text" id="clientName" class="field-input" placeholder="Jan Kowalski" required />
+              </div>
+              <div class="form-field" style="margin-bottom:0;">
+                <label for="clientCompany">Firma / Instytucja</label>
+                <input type="text" id="clientCompany" class="field-input" placeholder="Nazwa organizacji" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field" style="margin-bottom:0;">
+                <label for="clientPhone">Telefon *</label>
+                <input type="tel" id="clientPhone" class="field-input" placeholder="np. 600 000 000" required />
+              </div>
+              <div class="form-field" style="margin-bottom:0;">
+                <label for="clientEmail">Adres e-mail *</label>
+                <input type="email" id="clientEmail" class="field-input" placeholder="kontakt@firma.pl" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="clientMessage">Zakres zapytania / konfiguracja *</label>
+              <textarea id="clientMessage" rows="5" class="field-textarea" placeholder="Opisz krótko obiekt, liczbę wejść/kamer lub potrzeby w zakresie wdrożenia AI..." required></textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+              <button type="submit" class="btn btn-primary">Wyślij zapytanie e-mailem</button>
+              <button type="button" class="btn btn-secondary" id="copyInquiryBtn">Kopiuj treść zapytania</button>
+            </div>
+
+            <div class="form-feedback" id="formFeedback" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text-primary);">ŁódźBit.pl</strong> — Technologie AI, Kontrola Dostępu i RCP, Parkingi, Alarmy, Monitoring • Łódź
+      </div>
+      <div>
+        Kontakt: <a href="tel:+48570512003" style="color:var(--accent);">570 512 003</a> • <a href="mailto:tomasz.michalski@lodzbit.pl" style="color:var(--accent);">tomasz.michalski@lodzbit.pl</a>
+      </div>
+      <div>&copy; <span id="yearNow">2026</span> ŁódźBit.pl. Wszelkie prawa zastrzeżone.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    // Mobile Menu
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // Live Clock in Console
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('vpClock').textContent = now.toLocaleTimeString('pl-PL');
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Hero Console Telemetry Data
+    const consoleData = {
+      ai: {
+        module: 'MODUŁ: AI_AUTOMATION_ENGINE',
+        s1Label: 'Przeanalizowane zdarzenia / 24h',
+        s1Val: '1 482',
+        s2Label: 'Skuteczność modeli AI',
+        s2Val: '99.4%',
+        logs: [
+          { type: 'ok', text: '[AI-BHP] Strefa Hala B — komplet środków ochrony (OK)', time: 'teraz' },
+          { type: 'ok', text: '[AI-DOC] Automatyczna klasyfikacja 42 dokumentów WZ', time: '-14s' },
+          { type: 'warn', text: '[AI-PERIM] Ruch przy bramie nr 3 — weryfikacja pojazdu', time: '-1m' }
+        ]
+      },
+      kd: {
+        module: 'MODUŁ: ACCESS_CONTROL & RCP',
+        s1Label: 'Pracownicy na obiekcie',
+        s1Val: '148 / 152',
+        s2Label: 'Synchronizacja z Kadrami',
+        s2Val: 'LIVE SYNC',
+        logs: [
+          { type: 'ok', text: '[RCP] Wejście główne — identyfikacja FaceID (0.3s)', time: 'teraz' },
+          { type: 'ok', text: '[KD] Strefa Serwerownia — dostęp przyznany (Karta #409)', time: '-32s' },
+          { type: 'ok', text: '[ALKO] Test przesiewowy na bramce #2 — 0.00 mg/l', time: '-2m' }
+        ]
+      },
+      parking: {
+        module: 'MODUŁ: SMART_PARKING_LPR',
+        s1Label: 'Wolne miejsca parkingowe',
+        s1Val: '37 / 120',
+        s2Label: 'Odczyt tablic ANPR',
+        s2Val: '0.4 sek',
+        logs: [
+          { type: 'ok', text: '[LPR] EL 8429K — biała lista (Flota) -> Szlaban OTWARTY', time: 'teraz' },
+          { type: 'ok', text: '[AWIZACJA] Dostawa #882 — skierowano na Rampę 4', time: '-48s' },
+          { type: 'warn', text: '[LPR] EL 1190M — gość (połączenie z wirtualną recepcją)', time: '-3m' }
+        ]
+      },
+      cctv: {
+        module: 'MODUŁ: CCTV_AI & SSWiN',
+        s1Label: 'Aktywne kamery IP 4K',
+        s1Val: '32 / 32',
+        s2Label: 'Status stref alarmowych',
+        s2Val: 'UZBROJONY',
+        logs: [
+          { type: 'ok', text: '[CCTV-AI] Obwód północny — brak naruszeń strefy', time: 'teraz' },
+          { type: 'ok', text: '[SSWiN] Strefa Magazyn C — czuwanie nocne aktywne', time: '-2m' },
+          { type: 'ok', text: '[LINK] Transmisja dwutorowa Ethernet + LTE (100%)', time: '-5m' }
+        ]
+      }
+    };
+
+    function renderConsole(key) {
+      const d = consoleData[key];
+      document.getElementById('vpModuleName').textContent = d.module;
+      document.getElementById('vpStat1Label').textContent = d.s1Label;
+      document.getElementById('vpStat1Val').textContent = d.s1Val;
+      document.getElementById('vpStat2Label').textContent = d.s2Label;
+      document.getElementById('vpStat2Val').textContent = d.s2Val;
+      const logsEl = document.getElementById('vpLogs');
+      logsEl.innerHTML = d.logs.map(l => `
+        <div class="event-row ${l.type}">
+          <span>${l.text}</span>
+          <span class="event-time">${l.time}</span>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.console-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.console-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderConsole(btn.dataset.console);
+      });
+    });
+    renderConsole('ai');
+
+    // Offer Tabs
+    document.querySelectorAll('.offer-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.offer;
+        document.querySelectorAll('.offer-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.offer-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + key).classList.add('active');
+      });
+    });
+
+    // Configurator Logic
+    const cfgChips = document.querySelectorAll('.cfg-chip');
+    const cfgFacility = document.getElementById('cfgFacility');
+    const cfgScale = document.getElementById('cfgScale');
+    const cfgSummaryList = document.getElementById('cfgSummaryList');
+    const cfgSummaryMeta = document.getElementById('cfgSummaryMeta');
+
+    function getSelectedSystems() {
+      const list = [];
+      cfgChips.forEach(chip => {
+        const cb = chip.querySelector('input[type="checkbox"]');
+        chip.classList.toggle('selected', cb.checked);
+        if (cb.checked) list.push(cb.value);
+      });
+      return list;
+    }
+
+    function updateConfigurator() {
+      const selected = getSelectedSystems();
+      if (selected.length === 0) {
+        cfgSummaryList.innerHTML = '<li style="border-left-color:var(--warning);">Zaznacz przynajmniej jeden system po lewej stronie.</li>';
+      } else {
+        cfgSummaryList.innerHTML = selected.map(item => `<li>${item}</li>`).join('');
+      }
+      cfgSummaryMeta.innerHTML = `
+        <strong>Obiekt:</strong> ${cfgFacility.value}<br />
+        <strong>Skala:</strong> ${cfgScale.value}<br />
+        <strong>Rekomendacja:</strong> Bezpłatny audyt i wariantowa wycena (ŁódźBit.pl)
+      `;
+    }
+
+    cfgChips.forEach(chip => {
+      const cb = chip.querySelector('input[type="checkbox"]');
+      cb.addEventListener('change', updateConfigurator);
+    });
+    cfgFacility.addEventListener('change', updateConfigurator);
+    cfgScale.addEventListener('change', updateConfigurator);
+    updateConfigurator();
+
+    function selectInConfigurator(key) {
+      const chip = document.querySelector(`.cfg-chip[data-key="${key}"]`);
+      if (chip) {
+        const cb = chip.querySelector('input[type="checkbox"]');
+        cb.checked = true;
+        updateConfigurator();
+      }
+      document.getElementById('konfigurator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function buildConfigText() {
+      const selected = getSelectedSystems();
+      const systemsText = selected.length ? selected.map(s => `- ${s}`).join('\n') : '- (do ustalenia podczas konsultacji)';
+      return `Dzień dobry,\n\nproszę o kontakt i przygotowanie wstępnej oferty dla poniższej konfiguracji:\n\nWybrane systemy:\n${systemsText}\n\nTyp obiektu: ${cfgFacility.value}\nSkala obiektu: ${cfgScale.value}\n\nDodatkowe uwagi: `;
+    }
+
+    document.getElementById('transferToFormBtn').addEventListener('click', () => {
+      const msgField = document.getElementById('clientMessage');
+      msgField.value = buildConfigText();
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => msgField.focus(), 450);
+    });
+
+    // Contact Form Submission (mailto + feedback)
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const company = document.getElementById('clientCompany').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const message = document.getElementById('clientMessage').value.trim();
+
+      const subject = encodeURIComponent(`Zapytanie ofertowe ŁódźBit.pl — ${company || name}`);
+      const body = encodeURIComponent(
+        `Imię i nazwisko: ${name}
+Firma / Instytucja: ${company || '-'}
+Telefon: ${phone}
+E-mail: ${email}
+
+Treść zapytania:
+${message}`
+      );
+
+      window.location.href = `mailto:tomasz.michalski@lodzbit.pl?subject=${subject}&body=${body}`;
+
+      formFeedback.innerHTML = `Otwarto program pocztowy z gotowym zapytaniem na adres <strong>tomasz.michalski@lodzbit.pl</strong>. Możesz też zadzwonić bezpośrednio pod numer <strong>570 512 003</strong>.`;
+      formFeedback.classList.add('show');
+    });
+
+    document.getElementById('copyInquiryBtn').addEventListener('click', () => {
+      const msgField = document.getElementById('clientMessage');
+      const textToCopy = msgField.value.trim() || buildConfigText();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          formFeedback.textContent = 'Skopiowano treść zapytania do schowka. Możesz ją wkleić w wiadomości e-mail lub SMS na numer 570 512 003.';
+          formFeedback.classList.add('show');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
