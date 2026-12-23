@@ -5,7 +5,7 @@ Statyczna strona firmy ŁódźBit. Nie wymaga budowania: to zwykłe pliki HTML, 
 | Plik | Zawartość |
 | --- | --- |
 | `index.html` | Treść strony |
-| `assets/style.css` | Wygląd. Kolory marki są w zmiennych na górze pliku |
+| `assets/style.css` | Wygląd (szkło). Kolory są w zmiennych na górze pliku. Po zmianie stylu, skryptu lub zdjęć zmień dopisek `?v=` w `index.html`, żeby przeglądarki pobrały nową wersję |
 | `assets/app.js` | Menu, karty oferty i formularz |
 | `assets/logo-ciemne-tlo.svg`, `assets/favicon.svg` | Logo na ciemne tło i ikona karty |
 | `assets/og.jpg` | Obrazek przy udostępnianiu linku |

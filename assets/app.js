@@ -12,21 +12,28 @@ menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', (e) => e.target.matches('a') && setMenu(false));
 document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
 
-// Pasek menu ciemnieje po przewinięciu
-const bar = $('#top');
-const shade = () => bar.classList.toggle('on', scrollY > 40);
-addEventListener('scroll', shade, { passive: true });
-shade();
+// Krawędź szkła rozświetla się w miejscu, nad którym jest kursor
+if (matchMedia('(hover: hover)').matches) {
+  all('.glass').forEach((el) => el.addEventListener('pointermove', (e) => {
+    const box = el.getBoundingClientRect();
+    el.style.setProperty('--x', `${e.clientX - box.left}px`);
+    el.style.setProperty('--y', `${e.clientY - box.top}px`);
+  }));
+}
 
 // Oferta: na komputerze rozwija się wybrana karta, na telefonie widać wszystkie
 const cards = all('.sys article');
-cards.forEach((card) => card.querySelector('h3 button').addEventListener('click', () => {
+const openCard = (card) => {
   cards.forEach((c) => {
     c.classList.toggle('on', c === card);
     c.querySelector('h3 button').setAttribute('aria-expanded', c === card);
   });
   card.querySelector('strong').focus({ preventScroll: true });
-}));
+};
+cards.forEach((card) => card.querySelector('h3 button').addEventListener('click', () => openCard(card)));
+
+// Pinezki na zdjęciu otwierają odpowiednią kartę oferty
+all('.pin').forEach((pin) => pin.addEventListener('click', () => openCard($(pin.getAttribute('href')))));
 all('[data-add]').forEach((b) => b.addEventListener('click', () => {
   $(`#s-${b.dataset.add}`).checked = true;
   $('#kontakt').scrollIntoView();
